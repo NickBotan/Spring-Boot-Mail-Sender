@@ -1,0 +1,120 @@
+{
+	"info": {
+		"_postman_id": "667f6cd0-6122-4466-bdc7-8bed8c0a1f6c",
+		"name": "Demo Mail",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31306025",
+		"_collection_link": "https://test99-7445.postman.co/workspace/Video-Service~5daf131d-480b-4f34-bd73-103e1dcf7177/collection/31306025-667f6cd0-6122-4466-bdc7-8bed8c0a1f6c?action=share&source=collection_link&creator=31306025"
+	},
+	"item": [
+		{
+			"name": "Send Simple Message",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"receiver\" : \"botannicolai22@gmail.com\",\n    \"subject\" : \"Test message\",\n    \"content\" : \"Hello, Nick!\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/send",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"send"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Send Mime Message",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "request",
+							"value": "{\n    \"receiver\" : \"botannicolai22@gmail.com\",\n    \"subject\" : \"Test message\",\n    \"content\" : \"Hello, Nick!\"\n}Í",
+							"contentType": "application/json",
+							"type": "text"
+						},
+						{
+							"key": "attachment",
+							"type": "file",
+							"src": "/Users/anatolii/Downloads/Zoning-Out-Cat-Relaxing-In-Cozy-Spot-PNG-thumb.png"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8080/send/mime",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"send",
+						"mime"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Send Template Message",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "request",
+							"value": "{\n    \"receiver\" : \"botannicolai22@gmail.com\",\n    \"subject\" : \"Test message\"\n}Í",
+							"contentType": "application/json",
+							"type": "text"
+						},
+						{
+							"key": "template",
+							"type": "file",
+							"src": "/Users/anatolii/IdeaProjects/Spring-Boot-Mail-Serder/src/main/resources/template.html"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8080/send/template",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"send",
+						"template"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
